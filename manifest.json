@@ -1,0 +1,9 @@
+{
+  "name": "Квиз Миллионер",
+  "short_name": "Миллионер",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0a0f2b",
+  "theme_color": "#0a0f2b",
+  "icons": []
+}

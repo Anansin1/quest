@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Квиз «Миллионер»</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0a0f2b" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg">
+    <div class="stars"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">₽</div>
+      <div>
+        <div class="title">Кто хочет сдать семинар</div>
+        <div class="subtitle">Предмет "Правоведение" тест по лекции "Развейкиной Н.А."</div>
+      </div>
+    </div>
+    
+      <div class="audioBar" aria-label="Плеер звука">
+        <span class="muted">Звук</span>
+        <audio id="bgPlayer" controls preload="metadata"></audio>
+      </div>
+
+      <button class="btn ghost" id="btnMenuTop" title="В меню">Меню</button>
+  </header>
+<div class="qrCenter" role="region" aria-label="QR код для сайта">
+  <div class="qrCenterInner">
+    <img class="qrImg" src="qr.png" alt="QR код" />
+    <div class="qrText">Сайт https://anansin1.github.io/quest/</div>
+  </div>
+</div>
+
+
+  <main class="wrap">
+    <!-- MENU -->
+    <section class="card screen" id="screenMenu" aria-hidden="false">
+      <div class="cardHead">
+        <h1>Выбор режима</h1>
+        <p class="muted">Открывается в браузере на Windows/Linux/Android/iOS.</p>
+      </div>
+
+      <div class="modeGrid">
+        <div class="mode">
+          <h2>Обычная игра</h2>
+          <ul class="bullets">
+            <li>15 вопросов из 30 (случайно)</li>
+            <li>60 секунд на вопрос</li>
+            <li>3 жизни (❤❤❤)</li>
+          </ul>
+          <button class="btn primary" id="btnStartNormal">Начать</button>
+        </div>
+
+        <div class="mode">
+          <h2>Блиц</h2>
+          <ul class="bullets">
+            <li>7 вопросов из 30 (случайно)</li>
+            <li>20 секунд на вопрос</li>
+            <li>Без права на ошибку</li>
+          </ul>
+          <button class="btn primary" id="btnStartBlitz">Начать блиц</button>
+        </div>
+      </div>
+
+      <div class="hint">
+        <div class="hintTitle">Подсказки</div>
+        <div class="hintRow">
+          <span class="pill">50/50</span>
+          <span class="pill">Звонок другу</span>
+          <span class="pill">Помощь зала</span>
+          <span class="pill">Помощь ведущего</span>
+        </div>
+      </div>
+
+      <div class="footerNote muted">
+        Совет: чтобы звук работал везде, сначала нажми любую кнопку (браузеры требуют «первого клика»).
+      </div>
+    </section>
+
+    <!-- GAME -->
+    <section class="card screen" id="screenGame" aria-hidden="true">
+      <div class="hud">
+        <div class="hudLeft">
+          <div class="meter">
+            <div class="meterLabel">Прогресс</div>
+            <div class="meterValue" id="progressText">0/10</div>
+          </div>
+
+          <div class="meter">
+            <div class="meterLabel">Таймер</div>
+            <div class="timer" id="timerText">60</div>
+          </div>
+
+          <div class="meter" id="livesBlock">
+            <div class="meterLabel">Жизни</div>
+            <div class="hearts" id="hearts"></div>
+          </div>
+        </div>
+
+        <div class="lifelines" role="group" aria-label="Подсказки">
+          <button class="lifeline" id="life5050" title="50/50">50/50</button>
+          <button class="lifeline" id="lifeFriend" title="Звонок другу">📞</button>
+          <button class="lifeline" id="lifeAudience" title="Помощь зала">👥</button>
+          <button class="lifeline" id="lifeHost" title="Помощь ведущего">🎤</button>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="cartoon left" aria-hidden="true">
+          <!-- simple cartoon SVG -->
+          <svg viewBox="0 0 220 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Судья">
+  <defs>
+    <linearGradient id="jg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6dd6ff" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#a36bff" stop-opacity=".25"/>
+    </linearGradient>
+  </defs>
+  <!-- glow -->
+  <ellipse cx="110" cy="235" rx="90" ry="16" fill="url(#jg)"/>
+  <!-- table -->
+  <rect x="35" y="185" width="150" height="40" rx="14" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.18)"/>
+  <rect x="45" y="198" width="130" height="10" rx="5" fill="rgba(255,255,255,.10)"/>
+  <!-- judge body (robe) -->
+  <path d="M70 178c-2-34 10-68 40-68s42 34 40 68c-18 10-62 10-80 0z" fill="#1f2333" stroke="rgba(255,255,255,.12)"/>
+  <path d="M90 178c2-24 7-44 20-44s18 20 20 44c-12 7-28 7-40 0z" fill="#2b3148" />
+  <!-- collar -->
+  <path d="M98 150l12 12 12-12" fill="none" stroke="#eaeaea" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- head -->
+  <circle cx="110" cy="92" r="34" fill="#ffd6b0"/>
+  <!-- hair -->
+  <path d="M78 92c4-26 23-40 50-32 8 3 14 9 16 18-7-4-15-6-24-6-18 0-32 7-42 20z" fill="#2c2f3a"/>
+  <!-- face -->
+  <circle cx="98" cy="92" r="4" fill="#111"/>
+  <circle cx="122" cy="92" r="4" fill="#111"/>
+  <path d="M98 106c8 6 16 6 24 0" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+  <!-- gavel -->
+  <g transform="translate(145 128) rotate(-18)">
+    <rect x="0" y="44" width="52" height="10" rx="5" fill="#c58a4a"/>
+    <rect x="26" y="0" width="18" height="34" rx="6" fill="#d29a57"/>
+    <rect x="14" y="8" width="44" height="18" rx="7" fill="#b7773e"/>
+    <rect x="12" y="10" width="44" height="14" rx="7" fill="rgba(255,255,255,.12)"/>
+  </g>
+  <!-- hand holding gavel -->
+  <circle cx="150" cy="156" r="14" fill="#ffd6b0"/>
+</svg>
+        </div>
+
+        <div class="qa">
+          <div class="question" id="questionText">Загрузка…</div>
+          <div class="answers" id="answers"></div>
+          <div class="toast" id="toast" aria-live="polite"></div>
+        </div>
+
+        <div class="cartoon right" aria-hidden="true">
+          <svg viewBox="0 0 220 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Адвокат">
+  <defs>
+    <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6dd6ff" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#a36bff" stop-opacity=".35"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="110" cy="235" rx="90" ry="16" fill="url(#lg)"/>
+  <!-- body suit -->
+  <path d="M70 182c-1-36 14-70 40-70s41 34 40 70c-18 10-62 10-80 0z" fill="#27304a" stroke="rgba(255,255,255,.12)"/>
+  <!-- shirt -->
+  <path d="M92 178c2-26 8-46 18-46s16 20 18 46c-12 7-24 7-36 0z" fill="#f2f2f2" opacity=".9"/>
+  <!-- tie -->
+  <path d="M110 134l8 10-8 32-8-32z" fill="#8b5cf6"/>
+  <!-- head -->
+  <circle cx="110" cy="92" r="34" fill="#ffd6b0"/>
+  <!-- hair -->
+  <path d="M78 96c2-30 24-42 52-34 12 4 18 14 18 26-8-5-18-8-30-8-18 0-32 6-40 16z" fill="#2c2f3a"/>
+  <!-- glasses -->
+  <circle cx="98" cy="92" r="10" fill="none" stroke="#e5e7eb" stroke-width="3"/>
+  <circle cx="122" cy="92" r="10" fill="none" stroke="#e5e7eb" stroke-width="3"/>
+  <path d="M108 92h4" stroke="#e5e7eb" stroke-width="3" stroke-linecap="round"/>
+  <!-- face -->
+  <circle cx="98" cy="92" r="3.5" fill="#111"/>
+  <circle cx="122" cy="92" r="3.5" fill="#111"/>
+  <path d="M100 108c7 5 13 5 20 0" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+  <!-- briefcase -->
+  <g transform="translate(140 150)">
+    <rect x="0" y="20" width="58" height="44" rx="10" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.18)"/>
+    <rect x="18" y="10" width="22" height="14" rx="6" fill="rgba(255,255,255,.16)"/>
+    <rect x="8" y="40" width="42" height="6" rx="3" fill="rgba(0,0,0,.15)"/>
+  </g>
+  <!-- hand -->
+  <circle cx="150" cy="168" r="14" fill="#ffd6b0"/>
+</svg>
+        </div>
+      </div>
+
+      <div class="bottomRow">
+        <button class="btn ghost" id="btnRestart">Заново</button>
+        <button class="btn ghost" id="btnMenu">В меню</button>
+      </div>
+    </section>
+
+    <!-- RESULT -->
+    <section class="card screen" id="screenResult" aria-hidden="true">
+      <div class="cardHead">
+        <h1 id="resultTitle">Готово</h1>
+        <p class="muted" id="resultText"></p>
+      </div>
+
+      <div class="resultActions" id="resultActions"></div>
+    </section>
+
+    <section class="card screen" id="screenCert" aria-hidden="true">
+      <div class="cardHead">
+        <h1>Сертификат</h1>
+        <p class="muted">Введите данные и нажмите «Сгенерировать».</p>
+      </div>
+
+      <div class="certForm">
+        <label class="field">
+          <span>ФИО</span>
+          <input id="certName" type="text" placeholder="Иванов Иван Иванович" autocomplete="name"/>
+        </label>
+        <label class="field">
+          <span>№ группы</span>
+          <input id="certGroup" type="text" placeholder="101" />
+        </label>
+        <label class="field">
+          <span>Год</span>
+          <input id="certYear" type="number" placeholder="2025" />
+        </label>
+
+        <div class="row gap">
+          <button class="btn primary" id="btnCertMake">Сгенерировать</button>
+          <a class="btn ghost" id="btnCertDownload" download="certificate.png" href="#" aria-disabled="true">Скачать</a>
+          <button class="btn ghost" id="btnCertBack">Назад</button>
+        </div>
+      </div>
+
+      <div class="certPreviewWrap">
+        <canvas id="certCanvas" width="1240" height="1754" aria-label="Предпросмотр сертификата"></canvas>
+      </div>
+    </section>
+</main>
+  </main>
+
+  <!-- Audio -->
+  <audio id="s50" src="50.mp3" preload="auto"></audio>
+  <audio id="sClock" src="clock.mp3" preload="auto"></audio>
+  <audio id="sClockBlitz" src="clockblitz.mp3" preload="auto"></audio>
+  <audio id="sYes" src="yes.mp3" preload="auto"></audio>
+  <audio id="sWrong" src="wrong.mp3" preload="auto"></audio>
+  <audio id="sResults" src="results.mp3" preload="auto"></audio>
+
+  <script src="app.js"></script>
+</body>
+</html>
